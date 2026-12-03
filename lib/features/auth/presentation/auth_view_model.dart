@@ -1,12 +1,12 @@
 import 'package:flutter/foundation.dart';
 
+import 'package:dealhunter/core/error/app_failure.dart';
+import 'package:dealhunter/core/error/error_mapper.dart';
 import 'package:dealhunter/features/auth/domain/app_user.dart';
 import 'package:dealhunter/features/auth/domain/auth_repository.dart';
 
 enum AuthStatus { unknown, authenticated, unauthenticated }
 
-/// Todo(Madelyn): implementar. Debe llamar notifyListeners() en cada cambio
-/// (el router escucha este ViewModel).
 class AuthViewModel extends ChangeNotifier {
   AuthViewModel(this.repository);
 
@@ -17,14 +17,50 @@ class AuthViewModel extends ChangeNotifier {
   bool isLoading = false;
   String? errorMessage;
 
-  /// STUB: pasa a "sin sesion" para que la app muestre /sign-in.
   Future<void> restoreSession() async {
-    status = AuthStatus.unauthenticated;
+    if (isLoading) return;
+    isLoading = true;
+    errorMessage = null;
     notifyListeners();
+
+    try {
+      final restoredUser = await repository.restoreSession();
+      user = restoredUser;
+      status = restoredUser != null
+          ? AuthStatus.authenticated
+          : AuthStatus.unauthenticated;
+    } on AppFailure catch (failure) {
+      user = null;
+      status = AuthStatus.unauthenticated;
+      errorMessage = failure.message;
+    } catch (e) {
+      user = null;
+      status = AuthStatus.unauthenticated;
+      errorMessage = mapError(e).message;
+    } finally {
+      isLoading = false;
+      notifyListeners();
+    }
   }
 
   Future<void> signIn(String email, String password) async {
-    throw UnimplementedError();
+    if (isLoading) return;
+    isLoading = true;
+    errorMessage = null;
+    notifyListeners();
+
+    try {
+      final loggedUser = await repository.signIn(email.trim(), password);
+      user = loggedUser;
+      status = AuthStatus.authenticated;
+    } on AppFailure catch (failure) {
+      errorMessage = failure.message;
+    } catch (e) {
+      errorMessage = mapError(e).message;
+    } finally {
+      isLoading = false;
+      notifyListeners();
+    }
   }
 
   Future<void> signUp(
@@ -33,10 +69,47 @@ class AuthViewModel extends ChangeNotifier {
     String username,
     String role,
   ) async {
-    throw UnimplementedError();
+    if (isLoading) return;
+    isLoading = true;
+    errorMessage = null;
+    notifyListeners();
+
+    try {
+      final createdUser = await repository.signUp(
+        email.trim(),
+        password,
+        username.trim(),
+        role,
+      );
+      user = createdUser;
+      status = AuthStatus.authenticated;
+    } on AppFailure catch (failure) {
+      errorMessage = failure.message;
+    } catch (e) {
+      errorMessage = mapError(e).message;
+    } finally {
+      isLoading = false;
+      notifyListeners();
+    }
   }
 
   Future<void> signOut() async {
-    throw UnimplementedError();
+    if (isLoading) return;
+    isLoading = true;
+    errorMessage = null;
+    notifyListeners();
+
+    try {
+      await repository.signOut();
+      user = null;
+      status = AuthStatus.unauthenticated;
+    } on AppFailure catch (failure) {
+      errorMessage = failure.message;
+    } catch (e) {
+      errorMessage = mapError(e).message;
+    } finally {
+      isLoading = false;
+      notifyListeners();
+    }
   }
 }
