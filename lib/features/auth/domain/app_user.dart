@@ -12,4 +12,7 @@ class AppUser {
 
   /// 'consumidor' o 'cazador'
   final String role;
+
+  /// Solo los cazadores publican, editan y eliminan ofertas.
+  bool get isHunter => role == 'cazador';
 }
