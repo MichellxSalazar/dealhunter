@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 
 import 'package:dealhunter/features/auth/presentation/auth_view_model.dart';
 
-/// Todo(Madelyn): pantalla real. Aqui se restaura la sesion al abrir la app.
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
 
@@ -22,6 +21,35 @@ class _SplashPageState extends State<SplashPage> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    final theme = Theme.of(context);
+
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.local_offer_outlined,
+                  size: 64,
+                  color: theme.colorScheme.primary,
+                ),
+                const SizedBox(height: 16),
+                Text('DealHunter', style: theme.textTheme.headlineMedium),
+                const SizedBox(height: 8),
+                Text(
+                  'Restaurando sesión...',
+                  style: theme.textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 24),
+                const CircularProgressIndicator(),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
