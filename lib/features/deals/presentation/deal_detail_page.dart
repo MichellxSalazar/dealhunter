@@ -8,6 +8,7 @@ import 'package:dealhunter/core/widgets/error_view.dart';
 import 'package:dealhunter/core/widgets/loading_view.dart';
 import 'package:dealhunter/features/deals/domain/deal.dart';
 import 'package:dealhunter/features/deals/presentation/deal_detail_view_model.dart';
+import 'package:dealhunter/features/deals/presentation/widgets/deal_owner_actions.dart';
 
 class DealDetailPage extends StatefulWidget {
   const DealDetailPage({super.key, required this.dealId});
@@ -113,6 +114,7 @@ class _DealDetailPageState extends State<DealDetailPage> {
         const SizedBox(height: 16),
         Text(description.isEmpty ? 'Sin descripción.' : description),
         const SizedBox(height: 24),
+        DealOwnerActions(deal: deal),
       ],
     );
   }
