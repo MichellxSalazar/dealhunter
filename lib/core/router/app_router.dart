@@ -23,6 +23,8 @@ GoRouter buildRouter(AuthViewModel auth) {
     redirect: (context, state) {
       final location = state.matchedLocation;
       final isAuthRoute = location == '/sign-in' || location == '/sign-up';
+      final isWriteRoute =
+          location == '/deals/new' || location.endsWith('/edit');
 
       switch (auth.status) {
         case AuthStatus.unknown:
@@ -31,6 +33,8 @@ GoRouter buildRouter(AuthViewModel auth) {
           return isAuthRoute ? null : '/sign-in';
         case AuthStatus.authenticated:
           if (isAuthRoute || location == '/splash') return '/deals';
+          // Solo los cazadores publican y editan ofertas.
+          if (isWriteRoute && !(auth.user?.isHunter ?? false)) return '/deals';
           return null;
       }
     },
