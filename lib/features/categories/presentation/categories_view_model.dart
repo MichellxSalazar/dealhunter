@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart' hide Category;
 
+import 'package:dealhunter/core/error/error_mapper.dart';
 import 'package:dealhunter/core/state/view_state.dart';
-import 'package:dealhunter/features/categories/domain/category.dart';
 import 'package:dealhunter/features/categories/domain/categories_repository.dart';
+import 'package:dealhunter/features/categories/domain/category.dart';
 
-/// Todo(Manuel): implementar los 4 estados (loading, data, empty, error).
 class CategoriesViewModel extends ChangeNotifier {
   CategoriesViewModel(this.repository);
 
@@ -14,9 +14,27 @@ class CategoriesViewModel extends ChangeNotifier {
   List<Category> categories = [];
   String? errorMessage;
 
-  /// STUB: sirve tambien para Reintentar.
+  bool _isLoading = false;
+  bool get isLoading => _isLoading;
+
   Future<void> loadCategories() async {
-    state = ViewState.empty;
+    if (isLoading) return;
+
+    _isLoading = true;
+    state = ViewState.loading;
+    errorMessage = null;
     notifyListeners();
+
+    try {
+      categories = await repository.getCategories();
+      state = categories.isEmpty ? ViewState.empty : ViewState.data;
+    } catch (error) {
+      categories = [];
+      errorMessage = mapError(error).message;
+      state = ViewState.error;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
   }
 }
