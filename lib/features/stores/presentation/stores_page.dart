@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:dealhunter/core/state/view_state.dart';
 import 'package:dealhunter/core/widgets/empty_view.dart';
@@ -7,6 +8,7 @@ import 'package:dealhunter/core/widgets/error_view.dart';
 import 'package:dealhunter/core/widgets/loading_view.dart';
 import 'package:dealhunter/features/stores/presentation/stores_view_model.dart';
 import 'package:dealhunter/features/stores/presentation/widgets/store_card.dart';
+import 'package:dealhunter/features/deals/presentation/deals_view_model.dart';
 
 class StoresPage extends StatefulWidget {
   const StoresPage({super.key});
@@ -26,9 +28,17 @@ class _StoresPageState extends State<StoresPage> {
     });
   }
 
+  void _showDealsOf(String storeId) {
+    final deals = context.read<DealsViewModel>();
+    deals.clearFilters();
+    deals.setStoreFilter(storeId);
+    context.go('/deals');
+  }
+
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<StoresViewModel>();
+    final deals = context.watch<DealsViewModel>();
 
     return Scaffold(
       appBar: AppBar(
@@ -49,8 +59,14 @@ class _StoresPageState extends State<StoresPage> {
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.all(16),
             itemCount: viewModel.stores.length,
-            itemBuilder: (context, index) =>
-                StoreCard(store: viewModel.stores[index]),
+            itemBuilder: (context, index) {
+              final store = viewModel.stores[index];
+              return StoreCard(
+                store: store,
+                onTap: () => _showDealsOf(store.id),
+                dealCount: deals.dealCountForStore(store.id),
+              );
+            },
           ),
         ),
         ViewState.empty => const EmptyView(

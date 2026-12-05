@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'package:dealhunter/features/auth/presentation/auth_view_model.dart';
+import 'package:dealhunter/core/widgets/dealhunter_logo.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -31,11 +32,8 @@ class _SplashPageState extends State<SplashPage> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  Icons.local_offer_outlined,
-                  size: 64,
-                  color: theme.colorScheme.primary,
-                ),
+                const DealHunterLogo(height: 56),
+                const SizedBox(height: 16),
                 const SizedBox(height: 16),
                 Text('DealHunter', style: theme.textTheme.headlineMedium),
                 const SizedBox(height: 8),

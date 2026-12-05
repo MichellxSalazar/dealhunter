@@ -15,6 +15,15 @@ class DealCard extends StatelessWidget {
 
   void _open(BuildContext context) => context.push('/deals/${deal.id}');
 
+  /// Texto de urgencia si la oferta vence pronto; null si aún falta mucho.
+  static String? urgencyLabel(DateTime expiresAt, [DateTime? now]) {
+    final left = expiresAt.difference(now ?? DateTime.now());
+    if (left.isNegative) return 'Vencida';
+    if (left.inHours < 24) return 'Vence hoy';
+    if (left.inDays <= 3) return 'Vence en ${left.inDays} días';
+    return null;
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -23,12 +32,13 @@ class DealCard extends StatelessWidget {
     final price = _money.format(deal.dealPrice);
     final original = _money.format(deal.originalPrice);
     final expires = _date.format(deal.expiresAt);
+    final urgency = urgencyLabel(deal.expiresAt);
 
     return Semantics(
       button: true,
       label:
           '${deal.title}, $store, precio $price, antes $original, '
-          'descuento $discount, vence $expires',
+          'descuento $discount, vence $expires${urgency == null ? '' : ', $urgency'}',
       onTap: () => _open(context),
       excludeSemantics: true,
       child: Card(
@@ -63,7 +73,24 @@ class DealCard extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 4),
-                Text('Vence: $expires', style: theme.textTheme.bodySmall),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Vence: $expires',
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ),
+                    if (urgency != null)
+                      Text(
+                        urgency,
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: theme.colorScheme.error,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                  ],
+                ),
               ],
             ),
           ),

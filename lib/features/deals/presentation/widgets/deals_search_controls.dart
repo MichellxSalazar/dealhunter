@@ -123,6 +123,24 @@ class _DealsSearchControlsState extends State<DealsSearchControls> {
               ),
             ],
           ),
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
+            child: SegmentedButton<DealSort>(
+              showSelectedIcon: false,
+              segments: const [
+                ButtonSegment(value: DealSort.recent, label: Text('Recientes')),
+                ButtonSegment(
+                  value: DealSort.discount,
+                  label: Text('Descuento'),
+                ),
+                ButtonSegment(value: DealSort.price, label: Text('Precio')),
+              ],
+              selected: {deals.sort},
+              onSelectionChanged: (selection) =>
+                  context.read<DealsViewModel>().setSort(selection.first),
+            ),
+          ),
           Align(
             alignment: Alignment.centerRight,
             child: TextButton.icon(
