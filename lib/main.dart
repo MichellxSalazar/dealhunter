@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:dealhunter/app/dealhunter_app.dart';
 import 'package:dealhunter/core/storage/secure_local_storage.dart';
+import 'package:dealhunter/core/theme/theme_view_model.dart';
 import 'package:dealhunter/features/auth/data/auth_remote_service.dart';
 import 'package:dealhunter/features/auth/data/auth_repository_impl.dart';
 import 'package:dealhunter/features/auth/domain/auth_repository.dart';
@@ -65,6 +66,9 @@ Future<void> main() async {
   runApp(
     MultiProvider(
       providers: [
+        ChangeNotifierProvider<ThemeViewModel>(
+          create: (_) => ThemeViewModel()..load(),
+        ),
         ChangeNotifierProvider<AuthViewModel>(
           create: (_) => AuthViewModel(authRepository),
         ),
