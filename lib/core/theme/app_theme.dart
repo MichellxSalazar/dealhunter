@@ -92,7 +92,7 @@ class AppTheme {
         style: FilledButton.styleFrom(
           backgroundColor: isDark ? lime : ink,
           foregroundColor: isDark ? ink : cream,
-          minimumSize: const Size.fromHeight(52),
+          minimumSize: const Size(64, 52),
           shape: const StadiumBorder(),
           textStyle: const TextStyle(fontWeight: FontWeight.w700),
         ),
