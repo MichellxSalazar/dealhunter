@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import 'package:dealhunter/core/router/app_router.dart';
 import 'package:dealhunter/core/theme/app_theme.dart';
+import 'package:dealhunter/core/theme/theme_view_model.dart';
 import 'package:dealhunter/features/auth/presentation/auth_view_model.dart';
 
 class DealHunterApp extends StatefulWidget {
@@ -35,7 +36,7 @@ class _DealHunterAppState extends State<DealHunterApp> {
       title: 'DealHunter',
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system, // Todo(Mich): ThemeViewModel en el PR 2
+      themeMode: context.watch<ThemeViewModel>().themeMode,
       routerConfig: _router,
     );
   }
