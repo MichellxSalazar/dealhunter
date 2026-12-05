@@ -12,7 +12,10 @@ class ErrorView extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(message, textAlign: TextAlign.center),
+          Semantics(
+            liveRegion: true,
+            child: Text(message, textAlign: TextAlign.center),
+          ),
           const SizedBox(height: 12),
           ElevatedButton(onPressed: onRetry, child: const Text('Reintentar')),
         ],

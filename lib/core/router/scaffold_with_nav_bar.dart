@@ -36,7 +36,7 @@ class ScaffoldWithNavBar extends StatelessWidget {
           NavigationDestination(
             icon: Icon(Icons.category_outlined),
             selectedIcon: Icon(Icons.category),
-            label: 'Categorias',
+            label: 'Categorías',
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline),
