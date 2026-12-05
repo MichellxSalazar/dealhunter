@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'package:dealhunter/core/state/view_state.dart';
 import 'package:dealhunter/core/widgets/error_view.dart';
@@ -46,6 +47,18 @@ class _DealDetailPageState extends State<DealDetailPage> {
     if (!mounted) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(const SnackBar(content: Text('Enlace copiado')));
+  }
+
+  Future<void> _openLink(String url) async {
+    final uri = Uri.tryParse(url.contains('://') ? url : 'https://$url');
+    final opened =
+        uri != null &&
+        await launchUrl(uri, mode: LaunchMode.externalApplication);
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('No se pudo abrir el enlace')),
+      );
+    }
   }
 
   Future<void> _reportExpired() async {
@@ -188,6 +201,11 @@ class _DealDetailPageState extends State<DealDetailPage> {
         DealOwnerActions(deal: deal),
         if (canReport) ...[
           const SizedBox(height: 8),
+          FilledButton.icon(
+            onPressed: () => _openLink(deal.dealUrl!),
+            icon: const Icon(Icons.open_in_new),
+            label: const Text('Ir a la oferta'),
+          ),
           OutlinedButton.icon(
             onPressed: isReporting ? null : _reportExpired,
             icon: const Icon(Icons.flag_outlined),
