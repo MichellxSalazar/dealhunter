@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import 'package:dealhunter/features/auth/presentation/auth_view_model.dart';
+import 'package:dealhunter/core/widgets/dealhunter_logo.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});
@@ -105,6 +106,8 @@ class _SignUpPageState extends State<SignUpPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    const Center(child: DealHunterLogo(height: 48)),
+                    const SizedBox(height: 24),
                     Text(
                       'Únete a DealHunter',
                       style: Theme.of(context).textTheme.headlineSmall,

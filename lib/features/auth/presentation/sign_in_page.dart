@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import 'package:dealhunter/features/auth/presentation/auth_view_model.dart';
+import 'package:dealhunter/core/widgets/dealhunter_logo.dart';
 
 class SignInPage extends StatefulWidget {
   const SignInPage({super.key});
@@ -84,6 +85,8 @@ class _SignInPageState extends State<SignInPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    const Center(child: DealHunterLogo(height: 48)),
+                    const SizedBox(height: 24),
                     Text(
                       'Bienvenido a DealHunter',
                       style: Theme.of(context).textTheme.headlineSmall,
