@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:dealhunter/core/state/view_state.dart';
 import 'package:dealhunter/core/widgets/empty_view.dart';
@@ -7,6 +8,7 @@ import 'package:dealhunter/core/widgets/error_view.dart';
 import 'package:dealhunter/core/widgets/loading_view.dart';
 import 'package:dealhunter/features/categories/presentation/categories_view_model.dart';
 import 'package:dealhunter/features/categories/presentation/widgets/category_card.dart';
+import 'package:dealhunter/features/deals/presentation/deals_view_model.dart';
 
 class CategoriesPage extends StatefulWidget {
   const CategoriesPage({super.key});
@@ -24,6 +26,13 @@ class _CategoriesPageState extends State<CategoriesPage> {
         context.read<CategoriesViewModel>().loadCategories();
       }
     });
+  }
+
+  void _showDealsOf(String categoryId) {
+    final deals = context.read<DealsViewModel>();
+    deals.clearFilters();
+    deals.setCategoryFilter(categoryId);
+    context.go('/deals');
   }
 
   @override
@@ -50,8 +59,13 @@ class _CategoriesPageState extends State<CategoriesPage> {
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.all(16),
             itemCount: viewModel.categories.length,
-            itemBuilder: (context, index) =>
-                CategoryCard(category: viewModel.categories[index]),
+            itemBuilder: (context, index) {
+              final category = viewModel.categories[index];
+              return CategoryCard(
+                category: category,
+                onTap: () => _showDealsOf(category.id),
+              );
+            },
           ),
         ),
         ViewState.empty => const EmptyView(

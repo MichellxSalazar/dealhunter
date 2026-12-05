@@ -3,9 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:dealhunter/features/stores/domain/store.dart';
 
 class StoreCard extends StatelessWidget {
-  const StoreCard({super.key, required this.store});
+  const StoreCard({super.key, required this.store, this.onTap});
 
   final Store store;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -21,6 +22,8 @@ class StoreCard extends StatelessWidget {
         leading: Icon(isDigital ? Icons.language : Icons.storefront_outlined),
         title: Text(store.name),
         subtitle: Text(subtitle),
+        trailing: onTap == null ? null : const Icon(Icons.chevron_right),
+        onTap: onTap,
       ),
     );
   }
