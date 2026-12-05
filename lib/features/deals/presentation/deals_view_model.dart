@@ -1,11 +1,10 @@
 import 'package:flutter/foundation.dart';
 
+import 'package:dealhunter/core/error/app_failure.dart';
 import 'package:dealhunter/core/state/view_state.dart';
 import 'package:dealhunter/features/deals/domain/deal.dart';
 import 'package:dealhunter/features/deals/domain/get_active_deals_use_case.dart';
 
-/// Todo(Ronnie): implementar. visibleDeals aplica texto + tienda + categoria
-/// sin modificar la lista original.
 class DealsViewModel extends ChangeNotifier {
   DealsViewModel(this.getActiveDeals);
 
@@ -17,12 +16,49 @@ class DealsViewModel extends ChangeNotifier {
   String? storeFilter;
   String? categoryFilter;
 
-  /// STUB: lista vacia.
-  List<Deal> get visibleDeals => const [];
+  List<Deal> _allDeals = [];
+  bool _isLoading = false;
+
+  /// Lista derivada: aplica texto + tienda + categoria sin modificar
+  /// la lista original.
+  List<Deal> get visibleDeals {
+    final text = query.trim().toLowerCase();
+    return _allDeals.where((deal) {
+      final matchesText =
+          text.isEmpty || deal.title.toLowerCase().contains(text);
+      final matchesStore = storeFilter == null || deal.storeId == storeFilter;
+      final matchesCategory =
+          categoryFilter == null || deal.categoryId == categoryFilter;
+      return matchesText && matchesStore && matchesCategory;
+    }).toList();
+  }
+
+  bool get hasActiveFilters =>
+      query.trim().isNotEmpty || storeFilter != null || categoryFilter != null;
 
   Future<void> loadDeals() async {
-    state = ViewState.empty;
+    if (_isLoading) return;
+    _isLoading = true;
+    state = ViewState.loading;
+    errorMessage = null;
     notifyListeners();
+
+    try {
+      _allDeals = await getActiveDeals();
+      state = _allDeals.isEmpty ? ViewState.empty : ViewState.data;
+    } on AppFailure catch (failure) {
+      _allDeals = [];
+      errorMessage = failure.message;
+      state = ViewState.error;
+    } catch (error) {
+      _allDeals = [];
+      errorMessage = 'Ocurrió un problema inesperado.';
+      state = ViewState.error;
+      debugPrint('Error al cargar ofertas: $error');
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
   }
 
   void setQuery(String value) {

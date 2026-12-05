@@ -6,8 +6,16 @@ class GetActiveDealsUseCase {
 
   final DealsRepository repository;
 
-  /// Todo(Ronnie): filtrar status == 'active' y expiresAt posterior a ahora.
+  static const String activeStatus = 'active';
+
+  /// Devuelve solo las ofertas activas cuya fecha de expiracion aun no paso.
   Future<List<Deal>> call() async {
-    return repository.getDeals();
+    final deals = await repository.getDeals();
+    final now = DateTime.now();
+    return deals
+        .where(
+          (deal) => deal.status == activeStatus && deal.expiresAt.isAfter(now),
+        )
+        .toList();
   }
 }
