@@ -82,7 +82,7 @@ class _DealsSearchControlsState extends State<DealsSearchControls> {
                   items: [
                     const DropdownMenuItem<String?>(
                       value: null,
-                      child: Text('Todas las tiendas'),
+                      child: Text('Tiendas', maxLines: 1),
                     ),
                     for (final store in stores)
                       DropdownMenuItem<String?>(
@@ -106,7 +106,7 @@ class _DealsSearchControlsState extends State<DealsSearchControls> {
                   items: [
                     const DropdownMenuItem<String?>(
                       value: null,
-                      child: Text('Todas las categorías'),
+                      child: Text('Categorías', maxLines: 1),
                     ),
                     for (final category in categories)
                       DropdownMenuItem<String?>(
