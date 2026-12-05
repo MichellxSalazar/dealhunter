@@ -5,6 +5,8 @@ import 'package:dealhunter/core/state/view_state.dart';
 import 'package:dealhunter/features/deals/domain/deal.dart';
 import 'package:dealhunter/features/deals/domain/get_active_deals_use_case.dart';
 
+enum DealSort { recent, discount, price }
+
 class DealsViewModel extends ChangeNotifier {
   DealsViewModel(this.getActiveDeals);
 
@@ -15,6 +17,7 @@ class DealsViewModel extends ChangeNotifier {
   String query = '';
   String? storeFilter;
   String? categoryFilter;
+  DealSort sort = DealSort.recent;
 
   List<Deal> _allDeals = [];
   bool _isLoading = false;
@@ -23,7 +26,7 @@ class DealsViewModel extends ChangeNotifier {
   /// la lista original.
   List<Deal> get visibleDeals {
     final text = query.trim().toLowerCase();
-    return _allDeals.where((deal) {
+    final result = _allDeals.where((deal) {
       final matchesText =
           text.isEmpty || deal.title.toLowerCase().contains(text);
       final matchesStore = storeFilter == null || deal.storeId == storeFilter;
@@ -31,6 +34,16 @@ class DealsViewModel extends ChangeNotifier {
           categoryFilter == null || deal.categoryId == categoryFilter;
       return matchesText && matchesStore && matchesCategory;
     }).toList();
+
+    switch (sort) {
+      case DealSort.recent:
+        result.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+      case DealSort.discount:
+        result.sort((a, b) => b.discountPercent.compareTo(a.discountPercent));
+      case DealSort.price:
+        result.sort((a, b) => a.dealPrice.compareTo(b.dealPrice));
+    }
+    return result;
   }
 
   bool get hasActiveFilters =>
@@ -73,6 +86,11 @@ class DealsViewModel extends ChangeNotifier {
 
   void setCategoryFilter(String? categoryId) {
     categoryFilter = categoryId;
+    notifyListeners();
+  }
+
+  void setSort(DealSort value) {
+    sort = value;
     notifyListeners();
   }
 
