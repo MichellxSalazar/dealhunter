@@ -105,8 +105,4 @@ Las pruebas cubren ViewModels, validaciones, casos de uso, traducción de errore
 - Tiendas y categorías se administran directamente en Supabase.
 
 ## Capturas
-![Lista de las ofertas](docs/capturas/ListaOfertas.png)
-![Detalle de la oferta](docs/capturas/DetalleOferta.png)
-![Formulario y validación](docs/capturas/Formulario.png)
-![Error de conexión](docs/capturas/ErrorConexión.png)
 Ver [`docs/entrega-final.md`](docs/entrega-final.md) y la carpeta `docs/capturas/`.
