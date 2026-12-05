@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter/services.dart';
 
 import 'package:dealhunter/core/state/view_state.dart';
 import 'package:dealhunter/core/widgets/error_view.dart';
@@ -36,6 +37,13 @@ class _DealDetailPageState extends State<DealDetailPage> {
     } else {
       context.go('/deals');
     }
+  }
+
+  Future<void> _copyLink(String url) async {
+    await Clipboard.setData(ClipboardData(text: url));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Enlace copiado')));
   }
 
   @override
@@ -113,6 +121,18 @@ class _DealDetailPageState extends State<DealDetailPage> {
         Text('Publicada: ${_date.format(deal.createdAt)}'),
         const SizedBox(height: 16),
         Text(description.isEmpty ? 'Sin descripción.' : description),
+        if (deal.dealUrl != null && deal.dealUrl!.trim().isNotEmpty) ...[
+          const SizedBox(height: 16),
+          Text('Enlace de la oferta', style: theme.textTheme.titleSmall),
+          const SizedBox(height: 4),
+          SelectableText(deal.dealUrl!),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () => _copyLink(deal.dealUrl!),
+            icon: const Icon(Icons.copy),
+            label: const Text('Copiar enlace'),
+          ),
+        ],
         const SizedBox(height: 24),
         DealOwnerActions(deal: deal),
       ],
