@@ -3,8 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:dealhunter/features/categories/domain/category.dart' as domain;
 
 class CategoryCard extends StatelessWidget {
-  const CategoryCard({super.key, required this.category, this.onTap});
+  const CategoryCard({
+    super.key,
+    required this.category,
+    this.dealCount,
+    this.onTap,
+  });
 
+  final int? dealCount;
   final domain.Category category;
   final VoidCallback? onTap;
 
@@ -23,6 +29,13 @@ class CategoryCard extends StatelessWidget {
       child: ListTile(
         leading: Icon(_icons[category.icon] ?? Icons.category_outlined),
         title: Text(category.name),
+        subtitle: dealCount == null
+            ? null
+            : Text(
+                dealCount == 1
+                    ? '1 oferta activa'
+                    : '$dealCount ofertas activas',
+              ),
         trailing: onTap == null ? null : const Icon(Icons.chevron_right),
         onTap: onTap,
       ),

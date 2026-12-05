@@ -46,6 +46,14 @@ class DealsViewModel extends ChangeNotifier {
     return result;
   }
 
+  /// Ofertas activas de una tienda (para mostrar el contador).
+  int dealCountForStore(String storeId) =>
+      _allDeals.where((deal) => deal.storeId == storeId).length;
+
+  /// Ofertas activas de una categoría (para mostrar el contador).
+  int dealCountForCategory(String categoryId) =>
+      _allDeals.where((deal) => deal.categoryId == categoryId).length;
+
   bool get hasActiveFilters =>
       query.trim().isNotEmpty || storeFilter != null || categoryFilter != null;
 

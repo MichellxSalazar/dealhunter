@@ -38,6 +38,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<CategoriesViewModel>();
+    final deals = context.watch<DealsViewModel>();
 
     return Scaffold(
       appBar: AppBar(
@@ -64,6 +65,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
               return CategoryCard(
                 category: category,
                 onTap: () => _showDealsOf(category.id),
+                dealCount: deals.dealCountForCategory(category.id),
               );
             },
           ),
